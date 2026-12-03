@@ -26,4 +26,4 @@ PASS: Ranked play still records score
 PASS: Empty export handled without download
 PASS: No JavaScript errors
 
-The complete test scripts and logs are included in the local v1.2 ZIP release package. The tested index.html has Git blob SHA fd5f8077a1be6a8d583fc71adea60eb902b3ecc0.
+The three test scripts are included in this branch; full logs are also included in the local v1.2 ZIP release package. The tested index.html has Git blob SHA fd5f8077a1be6a8d583fc71adea60eb902b3ecc0.
