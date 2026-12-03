@@ -1,4 +1,4 @@
-# Reflex Arena — v1.1
+# Reflex Arena — v1.2
 
 An original, offline-capable browser mini game for esports events. Three standalone challenges: reflex, visual memory and target precision, plus a three-stage Tournament. No external assets, accounts, servers or paid APIs are needed to play.
 
@@ -11,8 +11,14 @@ Open `index.html` in a recent browser, or serve the directory using `python -m h
 
 - Tournament: play all three challenges sequentially. Each contributes `min(1000, round(raw score × 1000 / reference))`, with references of 5000 (Reflex), 2600 (Memory), and 2000 (Precision). The maximum aggregate is 3000. Precision reaches its cap at 20 net hits (with no misses). Only completed tournaments enter the separate leaderboard. Equal caps do not establish equal difficulty; the references are provisional. Reset or changing modes cancels the incomplete run.
 
+## Practice and exports
+Enable Practice mode before starting any standalone challenge to play without saving a score. Tournament remains ranked. Use Export Tournament CSV or JSON to download the locally stored top 10 completed tournament scores, sorted by score; timestamps use ISO UTC. CSV names that may be treated as spreadsheet formulas are prefixed with an apostrophe. Exports are local, not independently verified.
+
 ## Development and verification
-Single HTML file (inline CSS and JavaScript). Run `python test_game.py` with Python Playwright and Chromium installed (`pip install playwright`; `python -m playwright install chromium` or set `CHROMIUM_PATH` to a local Chromium binary). The test harness loads the page directly into Chromium with a deterministic random seed and simulated browser storage because the original test environment blocked file and local HTTP navigation. Also run `python test_tournament.py` for tournament tests. See `test-results.txt` for 31 passing checks (16 original plus 15 tournament). The local release package includes a screenshot from the deterministic test harness, not a human gameplay record. Fullscreen, real-browser storage across navigation, cross-browser and physical touch device tests remain to be verified. The source has been published to the participant's GitHub repository. GitHub Pages deployment and contest submission have not been verified.
+Single HTML file (inline CSS and JavaScript). Install Python Playwright (pip install playwright) and Chromium (python -m playwright install chromium or set CHROMIUM_PATH). Run the three scripts included in the v1.2 release package: test_game.py, test_tournament.py, and test_v12.py. The tests use deterministic random numbers, a simulated clock and a storage stub. All 48 checks passed in Chromium, including actual CSV/JSON browser downloads. See TEST-REPORT.md. Real-device touch, fullscreen, cross-browser and real storage persistence remain unverified.
 
 ## Hackathon readiness
-This is a playable prototype, not a completed submission. JetBrains usage has NOT been performed or verified. The participant should check the official contest rules, use the required JetBrains tool to develop or significantly improve the project as required, record evidence of actual usage, verify eligibility and required licensing, run manual tests on their device, and prepare a real demo video. Do not claim unperformed work. The participant controls registration, publication and submission.
+Version 1.1 was published to GitHub Pages and shown in the recorded demo; v1.2 is a subsequent update prepared separately. The participant confirmed use of WebStorm, but the v1.2 code and tests were prepared in ChatGPT, not in the local IDE. Verify the contest's eligibility and tool-use requirements before submission.
+
+## License
+MIT. See LICENSE.
